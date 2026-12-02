@@ -83,7 +83,8 @@ namespace PizzaLibrary.Services
         public IMenuItem FindHighestChosenMenuTypePrice(MenuType menuType)
         {
             List<IMenuItem> typeList = ReturnChosenMenuTypeList(menuType);
-            IMenuItem highestPrice = _menuItemList[0];
+            //Hvad hvis typeList er tom
+            IMenuItem highestPrice = typeList[0];
 
             double Max1 = 0;
 
@@ -148,7 +149,20 @@ namespace PizzaLibrary.Services
             Console.WriteLine();
             foreach(IMenuItem p in list)
             {
-                Console.WriteLine($"{p.No} * {p.Name} - {p.Description} ....... {p.Price}kr");
+                Console.WriteLine($"Nr{p.No}* {p.Name} - {p.Description} ....... {p.Price}kr");
+                if (p is Beverage)
+                {
+                    if(((Beverage)p).Alcohol == true)
+                    {
+                        Console.WriteLine("Beverage has alcohol");
+                        Console.WriteLine();
+                    }
+                    else
+                    {
+                        Console.WriteLine("Beverage is alcohol free");
+                        Console.WriteLine();
+                    }
+                }
             }
         }
     }

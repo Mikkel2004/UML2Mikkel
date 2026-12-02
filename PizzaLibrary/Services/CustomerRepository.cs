@@ -1,4 +1,5 @@
 ﻿using PizzaLibrary.Data;
+using PizzaLibrary.Exceptions;
 using PizzaLibrary.Interfaces;
 using PizzaLibrary.Models;
 using System;
@@ -53,6 +54,10 @@ namespace PizzaLibrary.Services
             foreach(ICustomer c in _customers.Values)
             {
                 Console.WriteLine($"ID {c.Id} Name {c.Name} Mobile {c.Mobile} Address {c.Address} is a Clubmember {c.ClubMember}");
+                if(c is VIPCustomer)
+                {
+                    Console.WriteLine($"Discount: {((VIPCustomer)c).Discount}%");
+                }
                 Console.WriteLine();
             }
             

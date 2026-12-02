@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="ConsoleMenu/ConsoleMenu.csproj" Id="207bbe38-c558-477e-a7b9-26e5c71a2fa0" />
   <Project Path="PizzaLibrary/PizzaLibrary.csproj" />
   <Project Path="UML2Mikkel/UML2Mikkel.csproj" />
 </Solution>
