@@ -1,7 +1,9 @@
 ﻿using ConsoleMenu.Menu;
 using PizzaLibrary.Exceptions;
+using PizzaLibrary.Interfaces;
 using PizzaLibrary.Models;
 using PizzaLibrary.Services;
+using System.Reflection;
 
 Console.WriteLine("Hello, World!");
 UserMenu u1 = new UserMenu();
@@ -11,5 +13,5 @@ MenuItemRepository mRepo = new MenuItemRepository();
 mRepo.AddMenuItem(m1);
 CustomerRepository cRepo = new CustomerRepository();
 cRepo.AddCustomer(c1);
-u1.ShowMenu();
 
+u1.ShowMenu();

@@ -28,6 +28,10 @@ namespace PizzaLibrary.Services
             {
                 _customers.Add(customer.Mobile, customer);
             }
+            else
+            {
+                throw new CustomerMobileNumberExist("Mobile already exists"); // maybe Delete
+            }
         }
 
         public List<ICustomer> GetAll()

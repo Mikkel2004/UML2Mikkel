@@ -50,8 +50,16 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Vil du være clubmember y/n");
                         string clubMemberString = Console.ReadLine().ToLower();
                         bool isClubMember = (clubMemberString[0] == 'y') ? true : false;
-                        ICustomer newCustomer = new Customer(name, mobile, address, isClubMember);
-                        _customerRepository.AddCustomer(newCustomer);
+                        try
+                        {
+                            ICustomer newCustomer = new Customer(name, mobile, address, isClubMember);
+                            _customerRepository.AddCustomer(newCustomer);
+                        }
+                        catch (CustomerMobileNumberExist cme)
+                        {
+                            Console.WriteLine(cme.Message);
+                            Console.ReadLine();
+                        }
                         break;
                     case "4":
                         Console.WriteLine("Valg 4");
@@ -86,8 +94,16 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Vil du være clubmember y/n");
                         string clubMemberString1 = Console.ReadLine().ToLower();
                         bool isClubMember1 = (clubMemberString1[0] == 'y') ? true : false;
-                        ICustomer newCustomer1 = new VIPCustomer(name1, mobile1, address1, isClubMember1, true);
-                        _customerRepository.AddCustomer(newCustomer1);
+                        try
+                        {
+                            ICustomer newCustomer1 = new VIPCustomer(name1, mobile1, address1, isClubMember1, true);
+                            _customerRepository.AddCustomer(newCustomer1);
+                        }
+                        catch (CustomerMobileNumberExist cme)
+                        {
+                            Console.WriteLine(cme.Message);
+                            Console.ReadLine();
+                        }
                         break;
                     case "6":
                         Console.WriteLine("Valg 6");
