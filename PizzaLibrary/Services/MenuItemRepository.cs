@@ -149,20 +149,21 @@ namespace PizzaLibrary.Services
             Console.WriteLine();
             foreach(IMenuItem p in list)
             {
-                Console.WriteLine($"Nr{p.No}* {p.Name} - {p.Description} ....... {p.Price}kr");
-                if (p is Beverage)
-                {
-                    if(((Beverage)p).Alcohol == true)
-                    {
-                        Console.WriteLine("Beverage has alcohol");
-                        Console.WriteLine();
-                    }
-                    else
-                    {
-                        Console.WriteLine("Beverage is alcohol free");
-                        Console.WriteLine();
-                    }
-                }
+                Console.WriteLine(p.ToString());
+                //Console.WriteLine($"Nr{p.No}* {p.Name} - {p.Description} ....... {p.Price}kr");
+                //if (p is Beverage)
+                //{
+                //    if(((Beverage)p).Alcohol == true)
+                //    {
+                //        Console.WriteLine("Beverage has alcohol");
+                //        Console.WriteLine();
+                //    }
+                //    else
+                //    {
+                //        Console.WriteLine("Beverage is alcohol free");
+                //        Console.WriteLine();
+                //    }
+                //}
             }
         }
     }

@@ -13,7 +13,14 @@ namespace PizzaLibrary.Models
         public bool Alcohol { get; set; }
         public override string ToString()
         {
-            return $"";
+            if (Alcohol == true)
+            {
+                return base.ToString() + $" Beverage has Alcohol";
+            }
+            else
+            {
+                return base.ToString() + $" Has no Alcohol";
+            }
         }
     }
 }

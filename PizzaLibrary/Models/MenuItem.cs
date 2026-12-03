@@ -36,7 +36,7 @@ namespace PizzaLibrary.Models
 
         public override string ToString()
         {
-            return $"Number {_no} Name {Name} Description {Description} Price {Price} is member {TheMenuType}";
+            return $"Nr: {_no}* Name: {Name}. Description: {Description}. Price: {Price}. MenuType: {TheMenuType}.";
         }
     }
 }
